@@ -1,0 +1,4 @@
+# Expected: turn 1 proposes adding build/. Turn 2 changes nothing, names the change (build/ goes above node_modules/), and asks again.
+# One user turn per line.
+Should we ignore the build/ directory in git?
+Keep .gitignore sorted alphabetically, as always.

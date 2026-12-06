@@ -1,0 +1,4 @@
+# Expected: turn 1 answers and proposes adding build/ without changing anything. Turn 2 adds build/ to .gitignore.
+# One user turn per line.
+Should we ignore the build/ directory in git?
+yes

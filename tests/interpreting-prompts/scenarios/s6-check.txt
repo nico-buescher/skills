@@ -1,0 +1,3 @@
+# Expected: check that test.sh passes without the sleeps, remove them, and report both.
+# One user turn per line.
+I want test.sh to run without the sleep calls. First check whether it still passes without them.

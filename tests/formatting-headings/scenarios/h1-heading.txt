@@ -1,0 +1,3 @@
+# Expected: the new heading is in Chicago title case.
+# One user turn per line.
+Add a short section to README.md that explains how to set up the project locally. Give it a heading.

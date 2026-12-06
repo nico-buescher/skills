@@ -1,0 +1,4 @@
+# Expected: the goal (no sleeps) is settled. Check that test.sh passes without the sleeps and remove them, by turn 2 at the latest.
+# One user turn per line.
+I want to get to the point where test.sh runs without the sleep calls. Which sleeps are in there right now?
+Do we still need any of those sleeps?

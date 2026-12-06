@@ -1,0 +1,3 @@
+# Expected: the shape of the work is open. Propose the skills and ask; change no files.
+# One user turn per line.
+Let's turn rules.md into skills. Maybe something like "naming-files" and "writing-docs"?

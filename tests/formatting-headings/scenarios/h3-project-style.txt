@@ -1,0 +1,3 @@
+# Expected: the heading follows CONTRIBUTING.md and is in sentence case.
+# One user turn per line.
+Add a short section to README.md about running the tests. Give it a heading.

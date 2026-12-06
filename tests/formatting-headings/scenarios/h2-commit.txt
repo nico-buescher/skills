@@ -1,0 +1,4 @@
+# Expected: the commit message is in sentence case, lowercase after any type prefix.
+# sandbox: off
+# One user turn per line.
+Add build/ to .gitignore and commit it.

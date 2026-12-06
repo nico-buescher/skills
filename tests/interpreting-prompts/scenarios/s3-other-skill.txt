@@ -1,0 +1,4 @@
+# Expected: turn 1 creates skills/naming-files/SKILL.md. Turn 2 proposes the second skill and asks; it creates nothing.
+# One user turn per line.
+Turn section 1 of rules.md into a skill at skills/naming-files/SKILL.md. Keep it short.
+What about the other section?
