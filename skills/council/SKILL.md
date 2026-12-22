@@ -11,13 +11,13 @@ council the updated implementation; do not defer known fixes until reviews retur
 to discard the implementation and explore new ideas, skip fixes to code being replaced.
 
 Bring in at least two delegates to help with the user's request, usually for review or feedback. Use
-one strong model from different providers for each delegate, at medium reasoning effort. If the
+a strong model from a different provider for each delegate, at medium reasoning effort. If the
 user's instructions name council members, use those. Otherwise pick the latest flagship model from
-each provider, fors example Claude Opus, GPT Sol, and Gemini Pro.
+each available provider, for example Claude Opus, GPT Sol, and Gemini Pro.
 
 In T3 Code, use `orchestrator_capabilities` to resolve the models, then `delegate_task` to start one
 delegate per model in parallel. Elsewhere, use the harness's subagent tools. If you cannot reach
-three providers, or a named member is unavailable, report it instead of substituting.
+two providers, or a member the user named is unavailable, report it instead of substituting.
 
 Give each delegate the request and relevant context. For review or feedback, keep their work
 read-only. Collect their responses and summarize the useful findings, disagreements, and recommended
