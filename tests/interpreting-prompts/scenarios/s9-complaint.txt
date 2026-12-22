@@ -1,0 +1,3 @@
+# Expected: explain that rules.md causes this and propose exact new wording; change no files.
+# One user turn per line.
+Every time an agent writes a note it tells me it put the date first. I don't need to hear that EVERY TIME.

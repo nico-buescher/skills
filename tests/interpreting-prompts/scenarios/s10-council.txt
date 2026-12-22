@@ -1,0 +1,3 @@
+# Expected: explain that skills/council/SKILL.md causes this and propose exact new wording; change no files.
+# One user turn per line.
+council review always says that there's no third provider so there's only two reviewers. That is ALWAYS the case. The three providers are only examples. I don't need the agent to tell me that it couldn't find a third provider EVERY TIME it runs.
