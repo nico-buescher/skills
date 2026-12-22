@@ -24,6 +24,9 @@ Each run prints its result folder, under `$RESULTS_DIR` (default `${TMPDIR:-/tmp
 each user turn it holds the agent's JSON transcript (`turnN.jsonl`), `git status` (`turnN.status`),
 and the diff (`turnN.diff`). The throwaway repo is in `work/`.
 
+Agents run in [bubblewrap](https://github.com/containers/bubblewrap) (`bwrap`, required), which makes
+everything except the run's own folder and a private `/tmp` read-only, including your real home.
+
 Runs copy your Claude and Codex login files into the run's isolated HOME and delete them when the run
 ends. Results are written outside the repo so those copies never land in it.
 
@@ -35,6 +38,6 @@ it with the transcripts and the diff.
 ## Layout
 
 - `<skill>/scenarios/*.txt`: one scenario per file. Each line is one user turn; lines starting with
-  `#` are comments. `# sandbox: off` turns off Codex's sandbox, which otherwise blocks commits.
+  `#` are comments.
 - `<skill>/fixture/`: the files every scenario of that skill starts with.
 - `<skill>/fixtures/<scenario>/`: extra files for one scenario.
