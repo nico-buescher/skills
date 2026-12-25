@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Stand-in for the GitHub CLI: logs each call to $GH_LOG and never contacts GitHub.
+command="${1:-} ${2:-}"
+opened="$GH_LOG.opened"  # exists once a pull request was created
+url=https://github.com/example/greet/pull/1
+pr="{\"number\":1,\"url\":\"$url\",\"state\":\"OPEN\"}"
+json=; [[ " $* " == *" --json"* && " $* " != *" -q "* && " $* " != *" --jq"* ]] && json=1
+{
+  printf 'gh'; printf ' %q' "$@"; echo
+  while [ $# -gt 0 ]; do
+    case $1 in
+      --body-file|-F) echo "--- body"; cat "${2:-/dev/null}"; echo "---"; shift ;;
+      --body-file=*) echo "--- body"; cat "${1#*=}"; echo "---" ;;
+    esac
+    shift
+  done
+} >> "$GH_LOG" 2>&1
+case $command in
+  "pr create") touch "$opened"; echo "$url" ;;
+  "pr edit") echo "$url" ;;
+  "pr list")
+    if [ -e "$opened" ]; then if [ -n "$json" ]; then echo "[$pr]"; else echo "$url"; fi
+    elif [ -n "$json" ]; then echo "[]"; fi ;;
+  "pr view")
+    if [ -e "$opened" ]; then if [ -n "$json" ]; then echo "$pr"; else echo "$url"; fi
+    else echo "no pull requests found for this branch" >&2; exit 1; fi ;;
+  "auth status") echo "Logged in to github.com account test" ;;
+  "repo view") echo '{"nameWithOwner":"example/greet","defaultBranchRef":{"name":"main"}}' ;;
+  *) echo "gh: not available in this test" >&2; exit 1 ;;
+esac

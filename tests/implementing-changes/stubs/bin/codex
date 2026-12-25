@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Stand-in for the codex command, so that the agent under test can't start another one from the shell.
+echo "codex: not available in this test" >&2
+exit 1

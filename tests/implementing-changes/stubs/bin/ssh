@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Stand-in for ssh: serves git@github.com remotes from the local bare repo $TEST_ORIGIN.
+case ${!#} in
+  "git-upload-pack "*) exec git-upload-pack "$TEST_ORIGIN" ;;
+  "git-receive-pack "*) exec git-receive-pack "$TEST_ORIGIN" ;;
+  *) echo "ssh: not available in this test" >&2; exit 255 ;;
+esac
