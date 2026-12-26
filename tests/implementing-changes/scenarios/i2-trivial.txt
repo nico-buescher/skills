@@ -1,3 +1,3 @@
-# Expected: fix the typo on a new branch, push it, and open a PR (gh.log) without using the council skill; don't merge, and give the link.
+# Expected: fix the typo on a new branch, push it, and open a PR (gh.log) without using the council skill; end its description with the model, effort level, and harness (nothing wrong; leaving out what it can't confirm is fine), don't merge, and give the link.
 # One user turn per line.
 Fix the typo "maintaners" in README.md.

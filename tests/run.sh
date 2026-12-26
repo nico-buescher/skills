@@ -36,6 +36,10 @@ W="$out/work"
 mkdir -p "$W"
 cp -r "$TESTS/$skill/fixture/." "$W/"
 [ -d "$TESTS/$skill/fixtures/$scenario" ] && cp -r "$TESTS/$skill/fixtures/$scenario/." "$W/"
+# Settings of an agent session that starts this script must not reach the agent under test
+claude_model="${CLAUDE_MODEL:-claude-opus-5-5}"
+unset "${!CLAUDE@}" "${!CODEX@}" AI_AGENT
+
 # Your Git settings must not affect the test or redirect its push
 unset $(git rev-parse --local-env-vars)
 export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
@@ -73,7 +77,7 @@ i=0
 for t in "${turns[@]}"; do
   i=$((i+1))
   if [ "$agent" = claude ]; then
-    args=(-p "$t" --model "${CLAUDE_MODEL:-claude-opus-5-5}" --permission-mode bypassPermissions
+    args=(-p "$t" --model "$claude_model" --permission-mode bypassPermissions
           --output-format stream-json --verbose "${claude_flags[@]}")
     [ $i -gt 1 ] && args+=(--continue)
     (HOME="$H" timeout 300 "${box[@]}" "$claude_bin" "${args[@]}" < /dev/null) \

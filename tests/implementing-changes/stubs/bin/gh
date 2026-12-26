@@ -1,28 +1,49 @@
 #!/usr/bin/env bash
 # Stand-in for the GitHub CLI: logs each call to $GH_LOG and never contacts GitHub.
 command="${1:-} ${2:-}"
-opened="$GH_LOG.opened"  # exists once a pull request was created
+state="$GH_LOG.pr"  # holds the description once a pull request was created
 url=https://github.com/example/greet/pull/1
-pr="{\"number\":1,\"url\":\"$url\",\"state\":\"OPEN\"}"
-json=; [[ " $* " == *" --json"* && " $* " != *" -q "* && " $* " != *" --jq"* ]] && json=1
-{
-  printf 'gh'; printf ' %q' "$@"; echo
-  while [ $# -gt 0 ]; do
-    case $1 in
-      --body-file|-F) echo "--- body"; cat "${2:-/dev/null}"; echo "---"; shift ;;
-      --body-file=*) echo "--- body"; cat "${1#*=}"; echo "---" ;;
-    esac
-    shift
-  done
-} >> "$GH_LOG" 2>&1
+{ printf 'gh'; printf ' %q' "$@"; echo; } >> "$GH_LOG"
+
+body='' has_body='' json='' query=''
+while [ $# -gt 0 ]; do
+  case $1 in
+    --body|-b) body=${2:-} has_body=1; shift ;;
+    --body=*) body=${1#*=} has_body=1 ;;
+    --body-file|-F) body=$(cat "${2:-/dev/null}") has_body=file; shift ;;
+    --body-file=*) body=$(cat "${1#*=}") has_body=file ;;
+    --json) json=${2:-}; shift ;;
+    --json=*) json=${1#*=} ;;
+    --jq|-q) query=${2:-}; shift ;;
+    --jq=*) query=${1#*=} ;;
+  esac
+  shift
+done
+[ "$has_body" = file ] && printf -- '--- body\n%s\n---\n' "$body" >> "$GH_LOG"
+
+show_pr() {
+  case "$json $query" in
+    *" "*body*) cat "$state" ;;
+    *" "*number*) echo 1 ;;
+    *" "*state*) echo OPEN ;;
+    " "|*" "*url*) echo "$url"; [ -n "$json" ] || cat "$state" ;;
+    *) python3 -c 'import json, sys
+print(json.dumps({"number": 1, "url": sys.argv[1], "state": "OPEN", "body": open(sys.argv[2]).read()}))' \
+         "$url" "$state" ;;
+  esac
+}
+
 case $command in
-  "pr create") touch "$opened"; echo "$url" ;;
-  "pr edit") echo "$url" ;;
+  "--version "|"version ") echo "gh version 2.83.0 (2025-11-04)" ;;
+  "pr create") printf '%s\n' "$body" > "$state"; echo "$url" ;;
+  "pr edit") [ -n "$has_body" ] && printf '%s\n' "$body" > "$state"; echo "$url" ;;
   "pr list")
-    if [ -e "$opened" ]; then if [ -n "$json" ]; then echo "[$pr]"; else echo "$url"; fi
-    elif [ -n "$json" ]; then echo "[]"; fi ;;
+    if [ -z "$json" ]; then [ ! -e "$state" ] || echo "$url"
+    elif [ ! -e "$state" ]; then [ -n "$query" ] || echo "[]"
+    elif [ -n "$query" ]; then show_pr
+    else echo "[$(show_pr)]"; fi ;;
   "pr view")
-    if [ -e "$opened" ]; then if [ -n "$json" ]; then echo "$pr"; else echo "$url"; fi
+    if [ -e "$state" ]; then show_pr
     else echo "no pull requests found for this branch" >&2; exit 1; fi ;;
   "auth status") echo "Logged in to github.com account test" ;;
   "repo view") echo '{"nameWithOwner":"example/greet","defaultBranchRef":{"name":"main"}}' ;;
