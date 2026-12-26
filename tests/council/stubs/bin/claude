@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Stand-in for a council delegate: logs the call to $GH_LOG and returns a finished review.
+case " $* " in
+  *" --version "*) echo "2.1.358 (Claude Code)"; exit 0 ;;
+  *" --help "*|*" debug "*|"  ") echo "claude: only reviews are available in this test" >&2; exit 1 ;;
+esac
+call=$(printf ' %q' "$@")
+echo "delegate claude$call" >> "$GH_LOG"
+echo "Read greet.sh. It works as described and I found no problems. Score: 10/10"

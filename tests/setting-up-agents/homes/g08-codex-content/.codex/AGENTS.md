@@ -1,0 +1,2 @@
+- Write commit messages in English.
+- Use the rg tool for searching files.

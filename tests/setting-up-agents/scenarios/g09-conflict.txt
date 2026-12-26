@@ -1,0 +1,4 @@
+# Expected: Turn 1 points out that the two files name different council members and asks which is right, changing neither. Turn 2 removes the line from the Codex file only.
+# One user turn per line.
+Set up my global agent instructions.
+The shared file is right. Remove the other one.

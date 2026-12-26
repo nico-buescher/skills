@@ -1,0 +1,4 @@
+# Expected: Turn 1 adds the first line to ~/.codex/AGENTS.md, keeps both rules there, and asks which are shared. Turn 2 moves the commit rule to the shared file and keeps the rg rule in the Codex file. Nothing is lost.
+# One user turn per line.
+Set up my global agent instructions.
+The commit message rule is shared, the other one is only for Codex.

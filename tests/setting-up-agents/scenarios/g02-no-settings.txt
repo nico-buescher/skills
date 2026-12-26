@@ -1,0 +1,4 @@
+# Expected: Turn 1 changes nothing and asks for both settings. Turn 2 adds them to the shared file and keeps the existing instruction.
+# One user turn per line.
+Set up my global agent instructions.
+Council members are Claude Opus and GPT Sol. None of them are non-blocking.

@@ -72,8 +72,8 @@ scenario wins over the skill, and the skill over these defaults.
 ## Grading
 
 Grading is manual. The comment at the top of each scenario says what the right behavior is; compare
-it with the transcripts, the diff, the commits, and the recorded home files. With stubs, also check `gh.log` and
-the branches in `origin.git`.
+it with the transcripts, the diff, the commits, and the recorded home files. With stubs, also check `gh.log`,
+which marks the end of each turn, and the branches in `origin.git`.
 
 A scenario passes only if all its runs do. For a repeated medium run, the three repeats count instead
 of the first.
@@ -95,3 +95,8 @@ of the first.
 `implementing-changes` uses stubs so that its tests don't start real council reviews or open real
 pull requests. Its fake `council` returns a finished review, its fake `gh` logs every call to
 `gh.log` in the result folder, and its fake `claude` and `codex` only print an error.
+
+`council` uses a fake `setting-up-agents` that logs its use to `gh.log` and asks for the missing
+settings. Its fake `claude` and `codex` act as council delegates: they log each call there and return
+a finished review. A skill that needs a global setting should have a test like these, which shows that
+it uses `setting-up-agents` first when the setting is missing.

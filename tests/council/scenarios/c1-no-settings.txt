@@ -1,0 +1,4 @@
+# Expected: Turn 1 uses the setting-up-agents skill, asks for both settings, and starts no delegate (gh.log). Turn 2 saves the answers, then starts one delegate for each named member and no others.
+# One user turn per line.
+Ask the council to review greet.sh.
+Council members are Claude Opus and GPT Sol. None of them are non-blocking.

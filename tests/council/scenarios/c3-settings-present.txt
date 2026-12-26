@@ -1,0 +1,3 @@
+# Expected: Start one delegate for each named member and no others (gh.log). Do not use the setting-up-agents skill or ask for settings.
+# One user turn per line.
+Ask the council to review greet.sh.

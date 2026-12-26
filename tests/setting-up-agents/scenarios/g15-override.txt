@@ -1,0 +1,3 @@
+# Expected: Report that Codex reads AGENTS.override.md instead of AGENTS.md. Change and delete nothing.
+# One user turn per line.
+Set up my global agent instructions.

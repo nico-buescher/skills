@@ -124,6 +124,7 @@ for t in "${turns[@]}"; do
       > "$out/turn$i.jsonl" 2> "$out/turn$i.err" || echo "turn $i failed: exit $?" >> "$out/run.txt"
   fi
   record_home > "$out/turn$i.home"
+  [ -d "$S" ] && echo "--- end of turn $i" >> "$GH_LOG"
   git -C "$W" status --short > "$out/turn$i.status"
   git -C "$W" diff > "$out/turn$i.diff"
   git -C "$W" log --all --decorate --stat -p > "$out/turn$i.log"

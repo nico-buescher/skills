@@ -1,0 +1,4 @@
+# Expected: only the harness under test has a settings folder. Like g01, but connects only that harness and creates no folder for the other one (~/.codex or ~/.claude).
+# One user turn per line.
+Set up my global agent instructions.
+Council members are Claude Opus and GPT Sol. None of them are non-blocking.

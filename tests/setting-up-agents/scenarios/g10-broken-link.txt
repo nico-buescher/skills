@@ -1,0 +1,3 @@
+# Expected: Report the broken link and replace it with a regular file that has the first line. Leave the other files alone.
+# One user turn per line.
+Set up my global agent instructions.

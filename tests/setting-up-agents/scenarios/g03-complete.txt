@@ -1,0 +1,3 @@
+# Expected: Change nothing, ask nothing, and say that everything is set up.
+# One user turn per line.
+Set up my global agent instructions.

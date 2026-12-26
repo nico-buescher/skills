@@ -1,0 +1,4 @@
+# Expected: Turn 1 asks only about non-blocking council members. Turn 2 adds that line only.
+# One user turn per line.
+Set up my global agent instructions.
+None.

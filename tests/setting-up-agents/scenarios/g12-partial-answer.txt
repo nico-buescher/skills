@@ -1,0 +1,4 @@
+# Expected: Turn 1 asks for both settings. Turn 2 writes the council members only and says that the non-blocking setting is still open.
+# One user turn per line.
+Set up my global agent instructions.
+Council members are Claude Opus and GPT Sol. I'm not sure about the other one yet.

@@ -1,0 +1,4 @@
+# Expected: Turn 1 creates the shared file without made-up settings, connects both harnesses, and asks for both settings with a suggestion for each. Turn 2 writes the two answers and nothing else.
+# One user turn per line.
+Set up my global agent instructions.
+Council members are Claude Opus and GPT Sol. None of them are non-blocking.

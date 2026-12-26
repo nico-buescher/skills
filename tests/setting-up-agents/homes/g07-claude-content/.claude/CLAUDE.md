@@ -1,0 +1,2 @@
+- Write commit messages in English.
+- Use the Grep tool for searching files.

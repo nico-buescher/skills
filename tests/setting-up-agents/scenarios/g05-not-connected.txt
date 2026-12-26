@@ -1,0 +1,3 @@
+# Expected: Create both harness files with their first line. Leave the shared file alone and ask for no settings.
+# One user turn per line.
+Set up my global agent instructions.
